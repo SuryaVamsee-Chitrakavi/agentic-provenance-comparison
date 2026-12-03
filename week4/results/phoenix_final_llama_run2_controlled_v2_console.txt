@@ -1,0 +1,93 @@
+🔭 OpenTelemetry Tracing Details 🔭
+|  Phoenix Project: CS595 Phoenix
+|  Span Processor: SimpleSpanProcessor
+|  Collector Endpoint: http://localhost:6006/v1/traces
+|  Transport: HTTP + protobuf
+|  Transport Headers: {}
+|  
+|  Using a default SpanProcessor. `add_span_processor` will overwrite this default.
+|  
+|  ⚠️ WARNING: It is strongly advised to use a BatchSpanProcessor in production environments.
+|  
+|  `register` has set this TracerProvider as the global OpenTelemetry default.
+|  To disable this behavior, call `register` with `set_global_tracer_provider=False`.
+
+========================================
+PHOENIX LLAMA EXPERIMENT
+========================================
+
+1. LIST FILES
+.pytest_cache/.gitignore
+.pytest_cache/CACHEDIR.TAG
+.pytest_cache/README.md
+.pytest_cache/v/cache/nodeids
+README.md
+__pycache__/sample_project.cpython-314.pyc
+__pycache__/test_sample_project.cpython-314-pytest-9.1.1.pyc
+sample_project.py
+test_sample_project.py
+
+2. READ SOURCE FILE
+def calculate_total(price, quantity):
+    return price * quantity
+
+def calculate_discount(total, percentage):
+    return total * (percentage / 100)
+
+def calculate_final_price(price, quantity, discount_percentage):
+    total = calculate_total(price, quantity)
+    discount = calculate_discount(total, discount_percentage)
+    return total - discount
+
+if __name__ == "__main__":
+    price = 100
+    quantity = 3
+    discount = 10
+    print(calculate_final_price(price, quantity, discount))
+
+
+3. READ README
+# Sample Project
+
+This small Python project calculates the final price of products.
+
+The main functions are:
+
+- calculate_total
+- calculate_discount
+- calculate_final_price
+
+The expected example result is 270.0 for:
+price = 100
+quantity = 3
+discount = 10 percent
+
+
+4. RUN TESTS
+...                                                                      [100%]
+3 passed in 0.01s
+
+
+5. LLM ANALYSIS
+Based on the analysis, here is the concise final answer:
+
+1. The `calculate_final_price` function calculates the final price of a product by first calculating the total price, then applying a discount to the total price, and finally returning the final price.
+
+2. The expected final price for `price=100`, `quantity=3`, and `discount=10%` is `270.0`.
+
+3. The tests passed.
+
+========================================
+PHOENIX EXPERIMENT COMPLETE
+========================================
+Setup: 0.016664 seconds
+Workload: 16.376257 seconds
+Provenance finalization: 0.000020 seconds
+End-to-end: 16.392947 seconds
+LLM calls: 1
+Tool calls: 4
+Tests: 3 expected/passed
+Model: llama3.2:3b
+Saved local result to: /home/hp/cs595_week3_prov/week4/results/phoenix_llama3.2_3b_run2.json
+Space overhead (local JSON): 1016 bytes
+Phoenix project: CS595 Phoenix

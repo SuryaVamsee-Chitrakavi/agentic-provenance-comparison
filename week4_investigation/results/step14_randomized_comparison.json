@@ -1,0 +1,276 @@
+{
+  "model": "llama3.2:3b",
+  "seed": 42,
+  "temperature": 0,
+  "num_predict": 128,
+  "top_p": 1.0,
+  "top_k": 40,
+  "repeat_penalty": 1.0,
+  "keep_alive": "10m",
+  "random_seed": 20261115,
+  "execution_orders": [
+    "baseline",
+    "langgraph",
+    "langgraph",
+    "langgraph",
+    "baseline",
+    "baseline"
+  ],
+  "results": [
+    {
+      "system": "baseline",
+      "total_sec": 8.094063880000249,
+      "llm_wall_sec": 7.290131018000011,
+      "files_sec": 0.0005846009999004309,
+      "source_sec": 6.690800000797026e-05,
+      "readme_sec": 3.565600036381511e-05,
+      "tests_sec": 0.7943707529998392,
+      "framework_non_llm_sec": 0.803932862000238,
+      "response_chars": 372,
+      "metadata": {
+        "total_duration": 7286744125,
+        "load_duration": 1679395,
+        "prompt_eval_duration": 72619000,
+        "eval_duration": 7197939000,
+        "prompt_eval_count": 267,
+        "eval_count": 88
+      },
+      "trial": 1,
+      "position": "first"
+    },
+    {
+      "system": "langgraph",
+      "total_sec": 9.124006072999691,
+      "workload_sec": 9.122568304999731,
+      "llm_wall_sec": 8.185581623999951,
+      "graph_setup_sec": 0.002822233999722812,
+      "provenance_finalization_sec": 0.0014365209999596118,
+      "framework_non_llm_sec": 0.93842444899974,
+      "checkpoints": 7,
+      "response_chars": 372,
+      "metadata": {
+        "total_duration": 8183293416,
+        "load_duration": 2773618,
+        "prompt_eval_duration": 78897000,
+        "eval_duration": 8098335000,
+        "prompt_eval_count": 267,
+        "eval_count": 88
+      },
+      "trial": 1,
+      "position": "second"
+    },
+    {
+      "system": "langgraph",
+      "total_sec": 8.809168428000248,
+      "workload_sec": 8.807373516000098,
+      "llm_wall_sec": 7.924899432999609,
+      "graph_setup_sec": 0.0027627199997368734,
+      "provenance_finalization_sec": 0.0017935870000655996,
+      "framework_non_llm_sec": 0.8842689950006388,
+      "checkpoints": 7,
+      "response_chars": 372,
+      "metadata": {
+        "total_duration": 7921740446,
+        "load_duration": 2640911,
+        "prompt_eval_duration": 81018000,
+        "eval_duration": 7824129000,
+        "prompt_eval_count": 267,
+        "eval_count": 88
+      },
+      "trial": 2,
+      "position": "first"
+    },
+    {
+      "system": "baseline",
+      "total_sec": 9.309576982999715,
+      "llm_wall_sec": 8.504562007000004,
+      "files_sec": 0.0009237409999514057,
+      "source_sec": 0.00011616199981290265,
+      "readme_sec": 6.458500001826906e-05,
+      "tests_sec": 0.7963695110001936,
+      "framework_non_llm_sec": 0.8050149759997112,
+      "response_chars": 372,
+      "metadata": {
+        "total_duration": 8502160380,
+        "load_duration": 2779639,
+        "prompt_eval_duration": 67426000,
+        "eval_duration": 8428952999,
+        "prompt_eval_count": 267,
+        "eval_count": 88
+      },
+      "trial": 2,
+      "position": "second"
+    },
+    {
+      "system": "langgraph",
+      "total_sec": 9.031360056999802,
+      "workload_sec": 9.030302659999961,
+      "llm_wall_sec": 8.180680061000203,
+      "graph_setup_sec": 0.003688608999709686,
+      "provenance_finalization_sec": 0.0010569589999249729,
+      "framework_non_llm_sec": 0.8506799959995988,
+      "checkpoints": 7,
+      "response_chars": 372,
+      "metadata": {
+        "total_duration": 8178230015,
+        "load_duration": 3861224,
+        "prompt_eval_duration": 73843000,
+        "eval_duration": 8090240000,
+        "prompt_eval_count": 267,
+        "eval_count": 88
+      },
+      "trial": 3,
+      "position": "first"
+    },
+    {
+      "system": "baseline",
+      "total_sec": 8.635129207999853,
+      "llm_wall_sec": 7.892585699000392,
+      "files_sec": 0.0005836919999637757,
+      "source_sec": 7.832099981897045e-05,
+      "readme_sec": 2.687799997147522e-05,
+      "tests_sec": 0.7342143350001606,
+      "framework_non_llm_sec": 0.7425435089994608,
+      "response_chars": 372,
+      "metadata": {
+        "total_duration": 7890129628,
+        "load_duration": 1187429,
+        "prompt_eval_duration": 67648000,
+        "eval_duration": 7818765000,
+        "prompt_eval_count": 267,
+        "eval_count": 88
+      },
+      "trial": 3,
+      "position": "second"
+    },
+    {
+      "system": "langgraph",
+      "total_sec": 9.34179748400038,
+      "workload_sec": 9.340098402999956,
+      "llm_wall_sec": 8.54511733199979,
+      "graph_setup_sec": 0.0020922399999108166,
+      "provenance_finalization_sec": 0.0016984750000119675,
+      "framework_non_llm_sec": 0.7966801520005902,
+      "checkpoints": 7,
+      "response_chars": 372,
+      "metadata": {
+        "total_duration": 8542602599,
+        "load_duration": 1270406,
+        "prompt_eval_duration": 85102000,
+        "eval_duration": 8442546000,
+        "prompt_eval_count": 267,
+        "eval_count": 88
+      },
+      "trial": 4,
+      "position": "first"
+    },
+    {
+      "system": "baseline",
+      "total_sec": 10.280902398999842,
+      "llm_wall_sec": 9.465956381999604,
+      "files_sec": 0.0004660899999180401,
+      "source_sec": 7.422099997711484e-05,
+      "readme_sec": 2.8045999897585716e-05,
+      "tests_sec": 0.8058849099998042,
+      "framework_non_llm_sec": 0.8149460170002385,
+      "response_chars": 372,
+      "metadata": {
+        "total_duration": 9463570374,
+        "load_duration": 2830046,
+        "prompt_eval_duration": 72331000,
+        "eval_duration": 9384683000,
+        "prompt_eval_count": 267,
+        "eval_count": 88
+      },
+      "trial": 4,
+      "position": "second"
+    },
+    {
+      "system": "baseline",
+      "total_sec": 9.365879426999982,
+      "llm_wall_sec": 8.375211700999898,
+      "files_sec": 0.0007080889999997453,
+      "source_sec": 9.113499982049689e-05,
+      "readme_sec": 2.9802999961248133e-05,
+      "tests_sec": 0.9793633530002808,
+      "framework_non_llm_sec": 0.9906677260000833,
+      "response_chars": 372,
+      "metadata": {
+        "total_duration": 8372440349,
+        "load_duration": 1455323,
+        "prompt_eval_duration": 75693000,
+        "eval_duration": 8269389999,
+        "prompt_eval_count": 267,
+        "eval_count": 88
+      },
+      "trial": 5,
+      "position": "first"
+    },
+    {
+      "system": "langgraph",
+      "total_sec": 9.342849315999956,
+      "workload_sec": 9.340662529999918,
+      "llm_wall_sec": 8.407602886999939,
+      "graph_setup_sec": 0.00314864000029047,
+      "provenance_finalization_sec": 0.002185792000091169,
+      "framework_non_llm_sec": 0.9352464290000171,
+      "checkpoints": 7,
+      "response_chars": 372,
+      "metadata": {
+        "total_duration": 8404660281,
+        "load_duration": 1601064,
+        "prompt_eval_duration": 86402000,
+        "eval_duration": 8313296000,
+        "prompt_eval_count": 267,
+        "eval_count": 88
+      },
+      "trial": 5,
+      "position": "second"
+    },
+    {
+      "system": "baseline",
+      "total_sec": 9.348667992999708,
+      "llm_wall_sec": 8.559547727000336,
+      "files_sec": 0.0005084519998490578,
+      "source_sec": 7.982700026332168e-05,
+      "readme_sec": 3.06360002468864e-05,
+      "tests_sec": 0.7804798880001727,
+      "framework_non_llm_sec": 0.7891202659993724,
+      "response_chars": 372,
+      "metadata": {
+        "total_duration": 8557000972,
+        "load_duration": 942678,
+        "prompt_eval_duration": 84027000,
+        "eval_duration": 8461852999,
+        "prompt_eval_count": 267,
+        "eval_count": 88
+      },
+      "trial": 6,
+      "position": "first"
+    },
+    {
+      "system": "langgraph",
+      "total_sec": 9.757514234000155,
+      "workload_sec": 9.75517413200032,
+      "llm_wall_sec": 8.877693329000067,
+      "graph_setup_sec": 0.002210448999903747,
+      "provenance_finalization_sec": 0.0023391270001411613,
+      "framework_non_llm_sec": 0.8798209050000878,
+      "checkpoints": 7,
+      "response_chars": 372,
+      "metadata": {
+        "total_duration": 8874805844,
+        "load_duration": 1037728,
+        "prompt_eval_duration": 79183000,
+        "eval_duration": 8791666000,
+        "prompt_eval_count": 267,
+        "eval_count": 88
+      },
+      "trial": 6,
+      "position": "second"
+    }
+  ],
+  "baseline_mean_sec": 9.172369981666558,
+  "langgraph_mean_sec": 9.234449265333373,
+  "langgraph_overhead_percent": 0.6768074531543892
+}

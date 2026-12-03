@@ -1,0 +1,11 @@
+{
+  "system": "baseline",
+  "model": "llama3.2:3b",
+  "run_id": "1",
+  "runtime_sec": 20.342,
+  "llm_calls": 1,
+  "tool_calls": 4,
+  "test_result": "3 passed in 0.01s",
+  "source_console": "week4/results/baseline_final_llama_run1_console.txt",
+  "protocol": "clean warm-state baseline"
+}

@@ -1,0 +1,45 @@
+{
+  "system": "agentops",
+  "model": "qwen2.5-coder:3b",
+  "run_id": "1",
+  "timing_version": "controlled_v2",
+  "runtime_sec": 20.26472491300001,
+  "setup_sec": 0.1535783099998298,
+  "workload_sec": 20.047053374999905,
+  "provenance_finalization_sec": 0.0635947410000881,
+  "end_to_end_sec": 20.26472491300001,
+  "llm_calls": 1,
+  "tool_calls": 4,
+  "timing_boundary": "setup + workload + AgentOps finalization",
+  "tests": "...                                                                      [100%]\n3 passed in 0.01s\n",
+  "trajectory": [
+    "list_files",
+    "read_file:sample_project.py",
+    "read_file:README.md",
+    "run_tests",
+    "llm_analysis"
+  ],
+  "final_answer": "1. The `calculate_final_price` function calculates the final price of a product by first determining the total price using the `calculate_total` function, then applying a discount using the `calculate_discount` function, and finally subtracting the discount from the total price to get the final price.\n\n2. The expected final price for `price=100`, `quantity=3`, and `discount=10 percent` is 270.0.\n\n3. The tests passed.",
+  "diagnostic_version": "controlled_v2_llm_instrumented",
+  "diagnostic_timings": {
+    "list_files_sec": 0.008778491000157373,
+    "read_file_sec": {
+      "sample_project.py": 0.001507070000116073,
+      "README.md": 0.0008753880001677317
+    },
+    "pytest_sec": 1.632926487000077,
+    "llm_client_create_sec": 0.01741223599992736,
+    "llm_invoke_sec": 18.379034790999867,
+    "ollama_response_metadata": {
+      "model": "qwen2.5-coder:3b",
+      "done_reason": "stop",
+      "total_duration": 18352153415,
+      "load_duration": 13151337,
+      "prompt_eval_count": 287,
+      "prompt_eval_duration": 8329775000,
+      "eval_count": 100,
+      "eval_duration": 9986959000
+    },
+    "generation_tokens_per_sec": 10.013058028975587
+  }
+}

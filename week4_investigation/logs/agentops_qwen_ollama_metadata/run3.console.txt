@@ -1,0 +1,39 @@
+🖇 AgentOps: [34mSession Replay for agentops_qwen2.5-coder_3b_diagnostic_run_3 trace: https://app.agentops.ai/sessions?trace_id=94ccc147f6221cbafdefcc26c24617b1[0m
+🖇 AgentOps: [34mYou're on the agentops free plan 🤔[0m
+🖇 AgentOps: [34mSession Replay for agentops_qwen2.5-coder_3b_diagnostic_run_3.session trace: https://app.agentops.ai/sessions?trace_id=94ccc147f6221cbafdefcc26c24617b1[0m
+
+============================================================
+AGENTOPS + QWEN DIAGNOSTIC
+============================================================
+Run ID: 3
+Model: qwen2.5-coder:3b
+AgentOps init: 0.016588 s
+Handler creation: 0.000571 s
+Main workload: 28.327297 s
+Trace wrapper overhead: 0.082818 s
+Python elapsed through main: 28.427365 s
+
+----- STAGE TIMINGS -----
+list_files_inner_sec: 0.003099 s
+list_files_total_sec: 0.003547 s
+read_file_sample_project.py_inner_sec: 0.000109 s
+read_source_total_sec: 0.000499 s
+read_file_README.md_inner_sec: 0.000070 s
+read_readme_total_sec: 0.000329 s
+pytest_inner_sec: 0.839622 s
+pytest_total_sec: 0.839861 s
+ollama_response_metadata:
+    model: qwen2.5-coder:3b
+    done_reason: stop
+    total_duration: 27463078056
+    load_duration: 6102624350
+    prompt_eval_count: 288
+    prompt_eval_duration: 10327598000
+    eval_count: 100
+    eval_duration: 11018115000
+ollama_generation_tokens_per_sec: 9.075963 s
+llm_client_create_sec: 0.010541 s
+llm_invoke_sec: 27.471229 s
+llm_analysis_tool_total_sec: 27.483055 s
+
+Saved: /home/hp/cs595_week3_prov/week4_investigation/results/agentops_qwen_diagnostic/agentops_qwen2.5-coder_3b_ollama_metadata_run3.json

@@ -1,0 +1,45 @@
+# Python environments
+.venv/
+venv/
+*_env/
+
+# Python caches
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+secrets.json
+
+# IDE settings
+.vscode/
+.idea/
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Local model files
+.ollama/
+*.gguf
+
+# Local databases
+*.sqlite
+*.sqlite3
+*.db
+
+# Third-party workload checkout
+workspace/
+
+# Local logs
+*.log
+
+# Private framework configurations
+flowcept_settings.yaml

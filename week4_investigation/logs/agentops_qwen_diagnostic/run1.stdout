@@ -1,0 +1,26 @@
+
+============================================================
+AGENTOPS + QWEN DIAGNOSTIC
+============================================================
+Run ID: 1
+Model: qwen2.5-coder:3b
+AgentOps init: 0.006867 s
+Handler creation: 0.001735 s
+Main workload: 38.933305 s
+Trace wrapper overhead: 0.105380 s
+Python elapsed through main: 39.047558 s
+
+----- STAGE TIMINGS -----
+list_files_inner_sec: 0.010716 s
+list_files_total_sec: 0.011355 s
+read_file_sample_project.py_inner_sec: 0.001033 s
+read_source_total_sec: 0.001446 s
+read_file_README.md_inner_sec: 0.000760 s
+read_readme_total_sec: 0.001279 s
+pytest_inner_sec: 1.619134 s
+pytest_total_sec: 1.619635 s
+llm_client_create_sec: 0.016043 s
+llm_invoke_sec: 37.280183 s
+llm_analysis_tool_total_sec: 37.299576 s
+
+Saved: /home/hp/cs595_week3_prov/week4_investigation/results/agentops_qwen_diagnostic/agentops_qwen2.5-coder_3b_diag_run1.json

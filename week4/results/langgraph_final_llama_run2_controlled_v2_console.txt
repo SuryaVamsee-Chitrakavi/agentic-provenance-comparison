@@ -1,0 +1,31 @@
+==============================
+LANGGRAPH CHECKPOINT EXPERIMENT
+==============================
+
+1. FINAL RESULT
+Based on the analysis, here is the concise final answer:
+
+1. The `calculate_final_price` function calculates the final price of a product by first calculating the total price, then applying a discount to the total price, and finally returning the final price.
+
+2. The expected final price for `price=100`, `quantity=3`, and `discount=10%` is `270.0`.
+
+3. The tests passed, as indicated by the test result "[100%] 3 passed in 0.00s".
+
+2. TRAJECTORY
+{'step': 1, 'type': 'tool', 'action': 'list_files'}
+{'step': 2, 'type': 'tool', 'action': 'read_file', 'path': 'sample_project.py'}
+{'step': 3, 'type': 'tool', 'action': 'read_file', 'path': 'README.md'}
+{'step': 4, 'type': 'tool', 'action': 'run_command', 'command': 'python -m pytest -q'}
+{'step': 5, 'type': 'llm', 'action': 'llm_analysis'}
+
+3. CHECKPOINT INFORMATION
+Number of checkpoints: 7
+
+4. LANGGRAPH EXPERIMENT COMPLETE
+Setup: 0.002371 seconds
+Workload: 9.985259 seconds
+Provenance finalization: 0.003015 seconds
+End-to-end: 9.990663 seconds
+LLM calls: 1
+Tool calls: 4
+Saved checkpoint data to: /home/hp/cs595_week3_prov/week4/results/langgraph_llama3.2_3b_run2.json

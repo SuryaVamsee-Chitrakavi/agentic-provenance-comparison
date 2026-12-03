@@ -1,0 +1,79 @@
+🖇 AgentOps: [34mYou're on the agentops free plan 🤔[0m
+🖇 AgentOps: [34mSession Replay for agentops_qwen2.5-coder_3b_run_1 trace: https://app.agentops.ai/sessions?trace_id=6f5f300933c8503fdce8ddfe11ec94cc[0m
+🖇 AgentOps: [34mSession Replay for agentops_qwen2.5-coder_3b_run_1.session trace: https://app.agentops.ai/sessions?trace_id=6f5f300933c8503fdce8ddfe11ec94cc[0m
+========================================
+AGENTOPS LLAMA EXPERIMENT
+========================================
+
+1. LIST FILES
+test_sample_project.py
+README.md
+sample_project.py
+__pycache__/sample_project.cpython-314.pyc
+__pycache__/test_sample_project.cpython-314-pytest-9.1.1.pyc
+.pytest_cache/.gitignore
+.pytest_cache/README.md
+.pytest_cache/CACHEDIR.TAG
+.pytest_cache/v/cache/nodeids
+
+2. READ SOURCE FILE
+def calculate_total(price, quantity):
+    return price * quantity
+
+def calculate_discount(total, percentage):
+    return total * (percentage / 100)
+
+def calculate_final_price(price, quantity, discount_percentage):
+    total = calculate_total(price, quantity)
+    discount = calculate_discount(total, discount_percentage)
+    return total - discount
+
+if __name__ == "__main__":
+    price = 100
+    quantity = 3
+    discount = 10
+    print(calculate_final_price(price, quantity, discount))
+
+
+3. READ README
+# Sample Project
+
+This small Python project calculates the final price of products.
+
+The main functions are:
+
+- calculate_total
+- calculate_discount
+- calculate_final_price
+
+The expected example result is 270.0 for:
+price = 100
+quantity = 3
+discount = 10 percent
+
+
+4. RUN TESTS
+...                                                                      [100%]
+3 passed in 0.01s
+
+
+5. LLM ANALYSIS
+1. The `calculate_final_price` function calculates the final price of a product by first determining the total price using the `calculate_total` function, then applying a discount using the `calculate_discount` function, and finally subtracting the discount from the total price to get the final price.
+
+2. The expected final price for `price=100`, `quantity=3`, and `discount=10 percent` is 270.0.
+
+3. The tests passed.
+
+========================================
+AGENTOPS EXPERIMENT COMPLETE
+========================================
+Setup: 0.247343 seconds
+Workload: 21.756785 seconds
+Provenance finalization: 0.071084 seconds
+End-to-end: 22.075764 seconds
+LLM calls: 1
+Tool calls: 4
+Tests: 3 expected/passed
+Model: qwen2.5-coder:3b
+Saved local result to: /home/hp/cs595_week3_prov/week4/results/agentops_qwen2.5-coder_3b_run1.json
+Space overhead (local JSON): 1116 bytes

@@ -1,0 +1,41 @@
+{
+  "system": "agentops",
+  "model": "qwen2.5-coder:3b",
+  "run_id": "2",
+  "diagnostic_version": "qwen_stage_timing_v1",
+  "agentops_init_sec": 0.003934825000214914,
+  "handler_create_sec": 0.00034971900004165946,
+  "setup_before_main_sec": 0.005501167000147689,
+  "main_internal_end_to_end_sec": 25.028487761999713,
+  "workload_sec": 25.028487761999713,
+  "stage_timings": {
+    "list_files_inner_sec": 0.0034600280000631756,
+    "list_files_total_sec": 0.0037672400003430084,
+    "read_file_sample_project.py_inner_sec": 0.00042706100020950544,
+    "read_source_total_sec": 0.0006866969997645356,
+    "read_file_README.md_inner_sec": 0.00037545799978033756,
+    "read_readme_total_sec": 0.0005893880002076912,
+    "pytest_inner_sec": 0.9753446249997069,
+    "pytest_total_sec": 0.9756191279998347,
+    "ollama_response_metadata": {
+      "model": "qwen2.5-coder:3b",
+      "done_reason": "stop",
+      "total_duration": 24004258441,
+      "load_duration": 5358309225,
+      "prompt_eval_count": 288,
+      "prompt_eval_duration": 8587754000,
+      "eval_count": 95,
+      "eval_duration": 10048014000
+    },
+    "ollama_generation_tokens_per_sec": 9.454604661179811,
+    "llm_client_create_sec": 0.018046257000150945,
+    "llm_invoke_sec": 24.028232143999958,
+    "llm_analysis_tool_total_sec": 24.0478197299999
+  },
+  "llm_calls": 1,
+  "tool_calls": 4,
+  "test_result": "...                                                                      [100%]\n3 passed in 0.01s",
+  "final_answer": "1. The `calculate_final_price` function calculates the final price of a product by first determining the total price using the `calculate_total` function, then applying a discount using the `calculate_discount` function, and finally subtracting the discount from the total price to get the final price.\n\n2. The expected final price for price=100, quantity=3, discount=10 percent is 270.0.\n\n3. The tests passed.",
+  "trace_wrapper_overhead_sec": 0.08747636500038425,
+  "python_elapsed_until_after_main_sec": 25.12033026600011
+}

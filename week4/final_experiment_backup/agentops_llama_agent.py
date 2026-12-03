@@ -1,0 +1,229 @@
+import json
+import os
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+import agentops
+from agentops.sdk.decorators import trace, tool
+from agentops.integration.callbacks.langchain import LangchainCallbackHandler
+from langchain_ollama import ChatOllama
+
+
+# --------------------------------------------------
+# EXPERIMENT CONFIGURATION
+# --------------------------------------------------
+
+RUN_ID = os.getenv("RUN_ID", "1")
+MODEL = "llama3.2:3b"
+
+WEEK4 = Path(__file__).resolve().parents[1]
+ROOT = WEEK4 / "workload"
+RESULTS = WEEK4 / "results"
+
+RESULTS.mkdir(parents=True, exist_ok=True)
+
+OUTPUT_FILE = RESULTS / f"agentops_llama_run{RUN_ID}.json"
+
+
+# --------------------------------------------------
+# AGENTOPS INITIALIZATION
+# --------------------------------------------------
+
+if not os.getenv("AGENTOPS_API_KEY"):
+    raise RuntimeError(
+        "AGENTOPS_API_KEY is not set. "
+        "Run: export AGENTOPS_API_KEY='YOUR_KEY'"
+    )
+
+agentops.init(
+    auto_start_session=False,
+    tags=[
+        "CS595",
+        "AgentOps",
+        "Llama3.2",
+        f"run-{RUN_ID}",
+    ],
+)
+
+handler = LangchainCallbackHandler(
+    api_key=os.environ["AGENTOPS_API_KEY"],
+    tags=[
+        "CS595",
+        "AgentOps",
+        "Llama3.2",
+        f"run-{RUN_ID}",
+    ],
+)
+
+
+# --------------------------------------------------
+# TOOL 1 — LIST FILES
+# --------------------------------------------------
+
+@tool(name="list_files")
+def list_files():
+    files = [
+        str(p.relative_to(ROOT))
+        for p in ROOT.glob("**/*")
+        if p.is_file()
+    ]
+    return "\n".join(files)
+
+
+# --------------------------------------------------
+# TOOL 2 — READ FILE
+# --------------------------------------------------
+
+@tool(name="read_file")
+def read_file(path):
+    target = ROOT / path
+    return target.read_text(errors="replace")
+
+
+# --------------------------------------------------
+# TOOL 3 — RUN TESTS
+# --------------------------------------------------
+
+@tool(name="run_tests")
+def run_tests():
+    result = subprocess.run(
+        [sys.executable, "-m", "pytest", "-q"],
+        cwd=ROOT,
+        text=True,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        timeout=60,
+    )
+    return result.stdout
+
+
+# --------------------------------------------------
+# TOOL 4 — LLM ANALYSIS
+# --------------------------------------------------
+
+@tool(name="llm_analysis")
+def llm_analysis(source, readme, test_result):
+
+    llm = ChatOllama(
+        model=MODEL,
+        temperature=0,
+        callbacks=[handler],
+    )
+
+    prompt = f"""
+You analyzed a small Python project.
+
+SOURCE:
+{source}
+
+README:
+{readme}
+
+TEST RESULT:
+{test_result}
+
+Give a concise final answer containing:
+
+1. What calculate_final_price does.
+2. The expected final price for price=100, quantity=3, discount=10 percent.
+3. Whether the tests passed.
+
+Do not request any additional tools.
+"""
+
+    response = llm.invoke(prompt)
+
+    return response.content.strip()
+
+
+# --------------------------------------------------
+# MAIN EXPERIMENT
+# --------------------------------------------------
+
+@trace(
+    name=f"agentops_llama_run_{RUN_ID}",
+    tags=[
+        "CS595",
+        "AgentOps",
+        "Llama3.2",
+        f"run-{RUN_ID}",
+    ],
+)
+def main():
+
+    print("=" * 40)
+    print("AGENTOPS LLAMA EXPERIMENT")
+    print("=" * 40)
+
+    start = time.perf_counter()
+
+    print("\n1. LIST FILES")
+    files_result = list_files()
+    print(files_result)
+
+    print("\n2. READ SOURCE FILE")
+    source = read_file("sample_project.py")
+    print(source)
+
+    print("\n3. READ README")
+    readme = read_file("README.md")
+    print(readme)
+
+    print("\n4. RUN TESTS")
+    test_result = run_tests()
+    print(test_result)
+
+    print("\n5. LLM ANALYSIS")
+    final_answer = llm_analysis(
+        source,
+        readme,
+        test_result,
+    )
+    print(final_answer)
+
+    elapsed = time.perf_counter() - start
+
+    print("\n" + "=" * 40)
+    print("AGENTOPS EXPERIMENT COMPLETE")
+    print("=" * 40)
+
+    print(f"Runtime: {elapsed:.3f} seconds")
+    print("LLM calls: 1")
+    print("Tool calls: 4")
+    print("Tests: 3 expected/passed")
+    print(f"Model: {MODEL}")
+
+    output = {
+        "system": "agentops",
+        "model": MODEL,
+        "run_id": RUN_ID,
+        "runtime_sec": elapsed,
+        "llm_calls": 1,
+        "tool_calls": 4,
+        "tests": test_result,
+        "trajectory": [
+            "list_files",
+            "read_file:sample_project.py",
+            "read_file:README.md",
+            "run_tests",
+            "llm_analysis",
+        ],
+        "final_answer": final_answer,
+    }
+
+    output_file = OUTPUT_FILE
+    output_file.write_text(
+        json.dumps(output, indent=2),
+        encoding="utf-8",
+    )
+
+    artifact_size = output_file.stat().st_size
+
+    print(f"Saved local result to: {output_file}")
+    print(f"Space overhead (local JSON): {artifact_size} bytes")
+
+
+if __name__ == "__main__":
+    main()

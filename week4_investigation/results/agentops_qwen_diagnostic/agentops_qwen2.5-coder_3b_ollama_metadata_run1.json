@@ -1,0 +1,41 @@
+{
+  "system": "agentops",
+  "model": "qwen2.5-coder:3b",
+  "run_id": "1",
+  "diagnostic_version": "qwen_stage_timing_v1",
+  "agentops_init_sec": 0.007727846000079808,
+  "handler_create_sec": 0.00032528899998851557,
+  "setup_before_main_sec": 0.008562888000028579,
+  "main_internal_end_to_end_sec": 29.863643723999985,
+  "workload_sec": 29.863643723999985,
+  "stage_timings": {
+    "list_files_inner_sec": 0.0019890099999884114,
+    "list_files_total_sec": 0.0022285269999429147,
+    "read_file_sample_project.py_inner_sec": 7.729599997219339e-05,
+    "read_source_total_sec": 0.00028213600000981387,
+    "read_file_README.md_inner_sec": 6.519099997603917e-05,
+    "read_readme_total_sec": 0.00020095100001071842,
+    "pytest_inner_sec": 0.7700251990000879,
+    "pytest_total_sec": 0.7702216630000294,
+    "ollama_response_metadata": {
+      "model": "qwen2.5-coder:3b",
+      "done_reason": "stop",
+      "total_duration": 29068562072,
+      "load_duration": 5356756789,
+      "prompt_eval_count": 288,
+      "prompt_eval_duration": 9183400000,
+      "eval_count": 100,
+      "eval_duration": 14521830000
+    },
+    "ollama_generation_tokens_per_sec": 6.886184454714041,
+    "llm_client_create_sec": 0.010016712000037842,
+    "llm_invoke_sec": 29.079545226999926,
+    "llm_analysis_tool_total_sec": 29.090706875000024
+  },
+  "llm_calls": 1,
+  "tool_calls": 4,
+  "test_result": "...                                                                      [100%]\n3 passed in 0.00s",
+  "final_answer": "1. The `calculate_final_price` function calculates the final price of a product by first determining the total price using the `calculate_total` function, then calculating the discount using the `calculate_discount` function, and finally subtracting the discount from the total price to get the final price.\n\n2. The expected final price for `price=100`, `quantity=3`, and `discount=10 percent` is 270.0.\n\n3. The tests passed.",
+  "trace_wrapper_overhead_sec": 0.09007759099995383,
+  "python_elapsed_until_after_main_sec": 29.961850519999984
+}

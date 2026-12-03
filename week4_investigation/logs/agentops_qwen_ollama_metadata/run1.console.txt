@@ -1,0 +1,28 @@
+🖇 AgentOps: [34mSession Replay for agentops_qwen2.5-coder_3b_diagnostic_run_1 trace: https://app.agentops.ai/sessions?trace_id=5db8c394b5e4e3fdf94847f556697136[0m
+🖇 AgentOps: [34mSession Replay for agentops_qwen2.5-coder_3b_diagnostic_run_1.session trace: https://app.agentops.ai/sessions?trace_id=5db8c394b5e4e3fdf94847f556697136[0m
+
+============================================================
+AGENTOPS + QWEN DIAGNOSTIC
+============================================================
+Run ID: 1
+Model: qwen2.5-coder:3b
+AgentOps init: 0.005111 s
+Handler creation: 0.000418 s
+Main workload: 32.315975 s
+Trace wrapper overhead: 0.071075 s
+Python elapsed through main: 32.392678 s
+
+----- STAGE TIMINGS -----
+list_files_inner_sec: 0.008321 s
+list_files_total_sec: 0.008874 s
+read_file_sample_project.py_inner_sec: 0.001109 s
+read_source_total_sec: 0.002009 s
+read_file_README.md_inner_sec: 0.001347 s
+read_readme_total_sec: 0.002765 s
+pytest_inner_sec: 1.736887 s
+pytest_total_sec: 1.737553 s
+Traceback (most recent call last):
+  File "/home/hp/cs595_week3_prov/week4_investigation/scripts/agentops_qwen_ollama_metadata.py", line 468, in <module>
+    f"{value:.6f} s"
+      ^^^^^^^^^^^
+TypeError: unsupported format string passed to dict.__format__

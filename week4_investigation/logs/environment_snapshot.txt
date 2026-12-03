@@ -1,0 +1,77 @@
+===== EXPERIMENT ENVIRONMENT =====
+2026-11-03T09:19:00-06:00
+
+===== HOST =====
+Linux SuryaVamsee 6.18.33.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun 18 21:54:43 UTC 2026 x86_64 GNU/Linux
+12
+               total        used        free      shared  buff/cache   available
+Mem:           7.6Gi       1.2Gi       5.8Gi       3.5Mi       786Mi       6.5Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+===== OLLAMA MODELS =====
+NAME                ID              SIZE      MODIFIED    
+llama3.2:3b         a80c4f17acd5    2.0 GB    3 weeks ago    
+qwen2.5-coder:3b    f72c60cabf62    1.9 GB    6 weeks ago    
+
+===== OLLAMA CURRENTLY LOADED =====
+NAME    ID    SIZE    PROCESSOR    CONTEXT    UNTIL 
+
+===== PYTHON ENVIRONMENTS =====
+--- .venv ---
+Python 3.14.4
+--- langgraph_env ---
+Python 3.14.4
+--- agentops_env ---
+Python 3.14.4
+
+===== RELEVANT EXECUTION HISTORY =====
+1701:sed -i 's/^MODEL = "qwen2.5-coder:3b"$/MODEL = os.getenv("MODEL", "qwen2.5-coder:3b")\nRUN_ID = os.getenv("RUN_ID", "1")\nMODEL_TAG = MODEL.replace(":", "_").replace("\/", "_")/' week4/scripts/langgraph_agent.py
+1702:sed -i 's#"langgraph_run_1.json"#f"langgraph_{MODEL_TAG}_{RUN_ID}.json"#' week4/scripts/langgraph_agent.py
+1706:grep -n -E 'import os|MODEL =|RUN_ID =|MODEL_TAG|baseline_|flowcept_|langgraph_|langfuse_' week4/scripts/baseline_agent.py week4/scripts/flowcept_agent.py week4/scripts/langgraph_agent.py week4/scripts/langfuse_agent.py
+1707:sed -i 's#"baseline_run_1.json"#f"baseline_{MODEL_TAG}_{RUN_ID}.json"#' week4/scripts/baseline_agent.py
+1708:sed -i 's#"flowcept_run_1.json"#f"flowcept_{MODEL_TAG}_{RUN_ID}.json"#' week4/scripts/flowcept_agent.py
+1709:sed -i 's#"langgraph_run_1.json"#f"langgraph_{MODEL_TAG}_{RUN_ID}.json"#' week4/scripts/langgraph_agent.py
+1711:grep -n -E 'MODEL =|RUN_ID =|MODEL_TAG|baseline_|flowcept_|langgraph_|langfuse_' week4/scripts/baseline_agent.py week4/scripts/flowcept_agent.py week4/scripts/langgraph_agent.py week4/scripts/langfuse_agent.py
+1712:sed -i 's#baseline_run_1.json#baseline_${MODEL_TAG}_${RUN_ID}.json#' week4/scripts/baseline_agent.py
+1713:sed -i 's#flowcept_run_1.json#flowcept_${MODEL_TAG}_${RUN_ID}.json#' week4/scripts/flowcept_agent.py
+1715:sed -i 's#${MODEL_TAG}_${RUN_ID}#\{MODEL_TAG\}_\{RUN_ID\}#g' week4/scripts/baseline_agent.py week4/scripts/flowcept_agent.py week4/scripts/langgraph_agent.py week4/scripts/langfuse_agent.py
+1716:grep -n -E 'MODEL_TAG|baseline_|flowcept_|langgraph_|langfuse_' week4/scripts/baseline_agent.py week4/scripts/flowcept_agent.py week4/scripts/langgraph_agent.py week4/scripts/langfuse_agent.py
+1717:sed -i 's#"baseline_run_1.json"#f"baseline_{MODEL_TAG}_{RUN_ID}.json"#' week4/scripts/baseline_agent.py
+1718:sed -i 's#"flowcept_run_1.json"#f"flowcept_{MODEL_TAG}_{RUN_ID}.json"#' week4/scripts/flowcept_agent.py
+1719:sed -i 's#"langgraph_run_1.json"#f"langgraph_{MODEL_TAG}_{RUN_ID}.json"#' week4/scripts/langgraph_agent.py
+1721:grep -n -E 'MODEL_TAG|baseline_|flowcept_|langgraph_|langfuse_' week4/scripts/baseline_agent.py week4/scripts/flowcept_agent.py week4/scripts/langgraph_agent.py week4/scripts/langfuse_agent.py
+1744:grep -n -E 'MODEL_TAG|baseline_|flowcept_|langgraph_|langfuse_' week4/scripts/baseline_agent.py week4/scripts/flowcept_agent.py week4/scripts/langgraph_agent.py week4/scripts/langfuse_agent.py
+1745:python3 -c 'from pathlib import Path; p=Path("week4/scripts/baseline_agent.py"); s=p.read_text(); s=s.replace("\"/baseline_run_1.json\"", "f\"/baseline_{MODEL_TAG}_{RUN_ID}.json\""); p.write_text(s); print("DONE")'
+1746:grep -n "baseline_" week4/scripts/baseline_agent.py
+1747:python3 -c 'from pathlib import Path; p=Path("week4/scripts/baseline_agent.py"); s=p.read_text(); s=s.replace("\"baseline_run_1.json\"", "f\"baseline_{MODEL_TAG}_{RUN_ID}.json\""); p.write_text(s); print("DONE")'
+1748:grep -n "baseline_" week4/scripts/baseline_agent.py
+1749:sed -i 's/baseline_run_1\.json/baseline_{MODEL_TAG}_{RUN_ID}.json/' week4/scripts/baseline_agent.py
+1750:grep -n "baseline_" week4/scripts/baseline_agent.py
+1756:MODEL=llama3.2:3b RUN_ID=1 agentops_env/bin/python week4/scripts/baseline_agent.py
+1757:python3 -c 'from pathlib import Path; p=Path("week4/scripts/baseline_agent.py"); s=p.read_text(); s=s.replace("import subprocess\n","import subprocess\nimport sys\n",1) if "import sys" not in s else s; s=s.replace("\"python\", \"-m\", \"pytest\"","sys.executable, \"-m\", \"pytest\""); p.write_text(s); print("BASELINE FIXED")'
+1758:grep -n -A8 -B2 "subprocess.run" week4/scripts/baseline_agent.py
+1759:MODEL=llama3.2:3b RUN_ID=1 agentops_env/bin/python week4/scripts/baseline_agent.py
+1760:MODEL=llama3.2:3b RUN_ID=1 agentops_env/bin/python week4/scripts/flowcept_agent.py
+1761:grep -n 'baseline_run' week4/scripts/baseline_agent.py
+1764:MODEL=llama3.2:3b RUN_ID=2 agentops_env/bin/python week4/scripts/baseline_agent.py
+1767:MODEL=llama3.2:3b RUN_ID=3 agentops_env/bin/python week4/scripts/baseline_agent.py
+1773:MODEL=llama3.2:3b RUN_ID=1 .venv/bin/python week4/scripts/flowcept_agent.py
+1774:grep -n -B3 -A8 "subprocess.run" week4/scripts/flowcept_agent.py
+1775:head -n 15 week4/scripts/flowcept_agent.py
+1776:sed -i '1i import sys' week4/scripts/flowcept_agent.py
+1777:sed -i 's/\["python", "-m", "pytest", "-q"\]/[sys.executable, "-m", "pytest", "-q"]/g' week4/scripts/flowcept_agent.py
+1778:grep -n -B3 -A8 "subprocess.run" week4/scripts/flowcept_agent.py
+1779:MODEL=llama3.2:3b RUN_ID=1 .venv/bin/python week4/scripts/flowcept_agent.py
+1782:MODEL=llama3.2:3b RUN_ID=2 .venv/bin/python week4/scripts/flowcept_agent.py
+1785:MODEL=llama3.2:3b RUN_ID=3 .venv/bin/python week4/scripts/flowcept_agent.py
+1788:grep -n -B3 -A8 "subprocess.run" week4/scripts/langgraph_agent.py
+1790:cp week4/scripts/langgraph_agent.py week4/final_experiment_backup/langgraph_agent_before_fix.py
+1791:sed -i '1i import sys' week4/scripts/langgraph_agent.py
+1792:sed -i 's/\["python", "-m", "pytest", "-q"\]/[sys.executable, "-m", "pytest", "-q"]/g' week4/scripts/langgraph_agent.py
+1793:grep -n -B3 -A8 "subprocess.run" week4/scripts/langgraph_agent.py
+1794:MODEL=llama3.2:3b RUN_ID=1 agentops_env/bin/python week4/scripts/langgraph_agent.py
+1801:python3 -c 'from pathlib import Path; p=Path("week4/scripts/langgraph_agent.py"); s=p.read_text(); s=s.replace("\"langgraph_run1.json\"", "f\"langgraph_{MODEL_TAG}_{RUN_ID}.json\""); p.write_text(s); print("DONE")'
+1802:grep -n "langgraph_" week4/scripts/langgraph_agent.py | tail -5
+1803:MODEL=llama3.2:3b RUN_ID=1 langgraph_env/bin/python week4/scripts/langgraph_agent.py
+1804:MODEL=llama3.2:3b RUN_ID=2 langgraph_env/bin/python week4/scripts/langgraph_agent.py
+1805:MODEL=llama3.2:3b RUN_ID=3 langgraph_env/bin/python week4/scripts/langgraph_agent.py
